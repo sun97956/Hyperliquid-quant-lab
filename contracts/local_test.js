@@ -117,6 +117,12 @@ async function main() {
   check('guardrail: stored weights unchanged after rejections',
     wAfter[0].length === 2 && wAfter[1][0] === 5000n && wAfter[1][1] === 3000n);
 
+  // --- Act 3b: empty weights = move to 100% cash ---
+  await fund.connect(agent).setWeights([], []);
+  const wCash = await fund.getWeights();
+  check('cash: empty weights accepted, book cleared', wCash[0].length === 0);
+  await fund.connect(agent).setWeights(['BTC', 'ETH'], [5000, 3000]);
+
   // --- Act 4: agent reports new total value 1100 -> NAV 1.1, redeem half ---
   await fund.connect(agent).reportTotalAssets(1100n * U);
   check('valuation: NAV per share is 1.1', (await fund.navPerShare()) === 1100000n);

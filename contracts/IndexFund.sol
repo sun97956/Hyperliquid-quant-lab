@@ -210,7 +210,7 @@ contract IndexFund is IIndexFund {
     function setWeights(string[] calldata coins, uint256[] calldata weightsBps) external onlyAgent {
         require(!breakerTripped, "circuit breaker tripped");
         require(coins.length == weightsBps.length, "length mismatch");
-        require(coins.length > 0, "empty weights");
+        // Empty arrays are allowed: they mean a 100% cash target.
         uint256 sum = 0;
         for (uint256 i = 0; i < coins.length; i++) {
             require(coinAllowed[coins[i]], "coin not whitelisted");
