@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="190" viewBox="0 0 1160 190" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="1160" height="190" fill="#ffffff"/>
+  <!-- boxes -->
+  <g>
+    <rect x="10" y="45" width="190" height="100" rx="10" fill="#f2f4f7" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="105" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1d23">Market Data</text>
+    <text x="105" y="112" text-anchor="middle" font-size="12" fill="#6b7280">Hyperliquid candles</text>
+    <text x="105" y="130" text-anchor="middle" font-size="12" fill="#6b7280">local cache</text>
+  </g>
+  <text x="208" y="103" font-size="20" fill="#2f5d8a" font-weight="bold">&#8594;</text>
+  <g>
+    <rect x="238" y="45" width="190" height="100" rx="10" fill="#f2f4f7" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="333" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1d23">Strategy</text>
+    <text x="333" y="112" text-anchor="middle" font-size="12" fill="#6b7280">target weights</text>
+    <text x="333" y="130" text-anchor="middle" font-size="12" fill="#6b7280">weights.csv</text>
+  </g>
+  <text x="436" y="103" font-size="20" fill="#2f5d8a" font-weight="bold">&#8594;</text>
+  <g>
+    <rect x="466" y="45" width="190" height="100" rx="10" fill="#f2f4f7" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="561" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1d23">Backtest</text>
+    <text x="561" y="112" text-anchor="middle" font-size="12" fill="#6b7280">next-day execution</text>
+    <text x="561" y="130" text-anchor="middle" font-size="12" fill="#6b7280">return / Sharpe / DD</text>
+  </g>
+  <text x="664" y="103" font-size="20" fill="#2f5d8a" font-weight="bold">&#8594;</text>
+  <g>
+    <rect x="694" y="45" width="190" height="100" rx="10" fill="#f2f4f7" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="789" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1d23">Relay</text>
+    <text x="789" y="112" text-anchor="middle" font-size="12" fill="#6b7280">compare, then send</text>
+    <text x="789" y="130" text-anchor="middle" font-size="12" fill="#6b7280">agent-signed</text>
+  </g>
+  <text x="892" y="103" font-size="20" fill="#2f5d8a" font-weight="bold">&#8594;</text>
+  <g>
+    <rect x="922" y="45" width="228" height="100" rx="10" fill="#f2f4f7" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="1036" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1d23">Fund Contract</text>
+    <text x="1036" y="112" text-anchor="middle" font-size="12" fill="#6b7280">weights on-chain, guardrails</text>
+    <text x="1036" y="130" text-anchor="middle" font-size="12" fill="#6b7280">shares (AIDX) issued at NAV</text>
+  </g>
+  <text x="580" y="28" text-anchor="middle" font-size="13" fill="#6b7280">Hyperliquid Quant Lab &#8212; pipeline</text>
+</svg>

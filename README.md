@@ -4,6 +4,12 @@ A local research workspace for crypto strategy backtests on Hyperliquid public c
 
 It can be driven two ways: run the Python scripts directly, or let an opencode + DeepSeek agent drive them through the `SKILL.md` playbook in this repo. Either way, all computation stays in the scripts — the agent only fills in parameters, runs commands, and explains results.
 
+## How it fits together
+
+![Pipeline](docs/pipeline.svg)
+
+Current on-chain state (2026-12-04): strategy v2 live; target weights 100% cash; reported valuation 982.8 USDC; NAV 1.0.
+
 ## Quick start (scripts only, no agent)
 
 Requirements: Python 3.9+.
@@ -65,7 +71,7 @@ pip install -r requirements.txt
 | Script | Description | Outputs |
 |---|---|---|
 | `scripts/index_strategy_v1.py` | Index Strategy v1: 50% BTC + dynamic 50% alt sleeve, fully invested, weekly rebalance | `results/index_strategy_v1/` |
-| `scripts/index_strategy_v2.py` | Index Strategy v2: BTC trend regime, alt trend filter, inverse-vol sleeve, volatility target, cash | `results/index_strategy_v2/` |
+| `scripts/index_strategy_v2.py` | Index Strategy v2: BTC 50-day-MA regime (50/25/0), alt 50-day-MA trend filter, inverse-vol sleeve, 30% volatility target, cash allowed | `results/index_strategy_v2/` |
 | `scripts/equal_weight_index.py` | Equal Weight Index: BTC, ETH, BNB, HYPE, AAVE at 20% each, weekly rebalance | `results/equal_weight_index/` |
 
 Run:
@@ -77,6 +83,19 @@ python scripts/equal_weight_index.py
 ```
 
 All strategies use fee `0.00035` and write results to their own folder under `results/`.
+
+Latest results, common window Feb 2025 – Dec 2026, fees included (each strategy script also reports its own benchmarks; v1 and the equal-weight benchmark below are the same-window figures from the strategy runs):
+
+| Strategy | Return | Sharpe | Max drawdown |
+|---|---|---|---|
+| Index Strategy v2 | +48.2% | 1.03 | −17.5% |
+| Index Strategy v1 | −27.3% | −0.10 | −53.7% |
+| Equal weight (weekly) | −19.3% | 0.08 | −53.2% |
+| BTC buy & hold | −48.9% | −0.62 | −58.5% |
+
+v2 average exposure ~35%; the 50-day trend window was selected on this window (in-sample).
+
+![Index Strategy v2 equity curve](docs/equity_v2.svg)
 
 ## Generic backtests
 
@@ -144,7 +163,7 @@ Safety:
 `scripts/relay_weights.py` bridges a strategy's `weights.csv` into the contract: it reads the latest target weights, checks BTC realized volatility (high volatility pushes immediately and raises the redemption fee to 100 bps; otherwise a push needs at least a 1% weight change), and — signed by the agent key — writes the weights and reports the trading account's total value as the fund's valuation. Default is a dry run; `--send` transmits.
 
 ```bash
-python scripts/relay_weights.py --weights results/index_strategy_v1/weights.csv --fund <FUND_ADDRESS> --send
+python scripts/relay_weights.py --weights results/index_strategy_v2/weights.csv --fund <FUND_ADDRESS> --send
 ```
 
 Deployed on HyperEVM testnet (chain 998; explorer: https://testnet.hypurrscan.io), current deployment 2026-12-04 (allows empty weights, i.e. a 100% cash target):
@@ -155,6 +174,10 @@ Deployed on HyperEVM testnet (chain 998; explorer: https://testnet.hypurrscan.io
 | MockUSD | `0x1f2DDA28Dbd9800df76DcC3582E1102CFfe24944` |
 
 The owner is the main wallet; the contract's agent is the same agent key as `trade.py`. Compile with optimizer runs 200 and EVM version paris — unoptimized bytecode exceeds HyperEVM's 3M small-block gas limit.
+
+Verification: read the chain directly via public RPC `https://rpc.hyperliquid-testnet.xyz/evm` — `getWeights()`, `reportedTotalAssets()`, `navPerShare()` on the contract above. (Testnet explorers are unreliable: purrsec is offline, HypurrScan has not indexed this contract.)
+
+Limitations: valuation is agent-reported (trusted in v1; precompile balance reads are the upgrade path); redemption fee scales with volatility regime, not per-trade slippage; ZK proof of weights not implemented.
 
 ## Project layout
 
