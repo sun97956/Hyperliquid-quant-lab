@@ -147,7 +147,7 @@ Safety:
 python scripts/relay_weights.py --weights results/index_strategy_v1/weights.csv --fund <FUND_ADDRESS> --send
 ```
 
-Deployed on HyperEVM testnet (chain 998; explorer: https://testnet.purrsec.com), current deployment 2026-12-04 (allows empty weights, i.e. a 100% cash target):
+Deployed on HyperEVM testnet (chain 998; explorer: https://testnet.hypurrscan.io), current deployment 2026-12-04 (allows empty weights, i.e. a 100% cash target):
 
 | Contract | Address |
 |---|---|
