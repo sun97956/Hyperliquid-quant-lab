@@ -147,11 +147,11 @@ Safety:
 python scripts/relay_weights.py --weights results/index_strategy_v1/weights.csv --fund <FUND_ADDRESS> --send
 ```
 
-Deployed 2026-11-26 on HyperEVM testnet (chain 998; explorer: https://testnet.purrsec.com):
+Deployed on HyperEVM testnet (chain 998; explorer: https://testnet.purrsec.com), current deployment 2026-12-04 (allows empty weights, i.e. a 100% cash target):
 
 | Contract | Address |
 |---|---|
-| IndexFund (AIDX) | `0xB29aDaB6f2ea9Bf9EE084E22006a739802E0Fbe4` |
+| IndexFund (AIDX) | `0xaE4CD8F5efc49A0F3512000c5ca5FF90923125fE` |
 | MockUSD | `0x1f2DDA28Dbd9800df76DcC3582E1102CFfe24944` |
 
 The owner is the main wallet; the contract's agent is the same agent key as `trade.py`. Compile with optimizer runs 200 and EVM version paris — unoptimized bytecode exceeds HyperEVM's 3M small-block gas limit.
