@@ -192,7 +192,7 @@ python scripts/relay_weights.py --weights results/<strategy>/weights.csv --fund 
 
 ## Deployed fund (HyperEVM testnet, chain 998)
 
-Deployed 2026-11-26, redeployed 2026-12-04 (current version allows empty weights, i.e. a 100% cash target); explorer: https://testnet.purrsec.com
+Deployed 2026-11-26, redeployed 2026-12-04 (current version allows empty weights, i.e. a 100% cash target); explorer: https://testnet.hypurrscan.io
 
 | Contract | Address |
 | --- | --- |
