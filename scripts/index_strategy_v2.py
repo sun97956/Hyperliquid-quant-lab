@@ -96,8 +96,8 @@ def main():
     parser.add_argument("--start", default="2024-01-01")
     parser.add_argument("--fee", type=float, default=0.00035)
     parser.add_argument("--capital", type=float, default=100.0)
-    parser.add_argument("--btc-ma", type=int, default=100)
-    parser.add_argument("--alt-ma", type=int, default=100)
+    parser.add_argument("--btc-ma", type=int, default=50)
+    parser.add_argument("--alt-ma", type=int, default=50)
     parser.add_argument("--target-vol", type=float, default=0.30)
     args = parser.parse_args()
 
